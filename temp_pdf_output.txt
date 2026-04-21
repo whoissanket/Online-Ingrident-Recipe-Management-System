@@ -1,0 +1,302 @@
+ONLINE RECIPE &
+INGREDIENT MANAGEMENT
+SYSTEM
+USING TRANSACTION MANAGEMENT AND 
+DATABASE MANAGEMENT
+SYSTEMS COURSE FA-2
+PRESENTED BY -
+UNNATI LAMBADE     124B1B115
+SANKET DESAI           124B1B120NOSQL CONCEPT
+=== NEW PAGE ===
+Our project handles real-time user actions like:
+Adding recipes
+Posting reviews
+Managing favorites
+Requires:
+Data consistency (no wrong data)
+Concurrent access handling (multiple users)WHY ONLINE RECIPE & INGREDIENT SYSTEM
+ IS IMPORTANT ?
+Key Benefits
+ Key Benefits
+• Supports multi-user environments with concurrent access and data
+integrity
+• Combines SQL's structured queries with NoSQL's flexible schema design
+• Enables efficient data handling for recipes, ingredients, and user
+preferences
+• Scales seamlessly as recipe databases and user bases expand
+• Supports multi-user environments with concurrent access and data
+integrity
+• Combines SQL's structured queries with NoSQL's flexible schema design
+• Enables efficient data handling for recipes, ingredients, and user
+preferences
+• Scales seamlessly as recipe databases and user bases expand
+=== NEW PAGE ===
+TRANSACTION SCHEDULES & CONFLICT SERIALIZABILITY
+1.Transaction Schedules
+ 1.Transaction Schedules
+A transaction is a set of
+operations (INSERT, UPDATE,
+DELETE)
+In our project:
+Add recipe
+Add review
+Manage favorites
+Schedule = order of execution of
+multiple transactions
+Types:
+Serial Schedule → one transaction
+at a time
+Non-Serial Schedule → multiple
+transactions run together
+   In our project:
+✔ Multiple users → Non-Serial
+Schedule
+A transaction is a set of
+operations (INSERT, UPDATE,
+DELETE)
+In our project:
+Add recipe
+Add review
+Manage favorites
+Schedule = order of execution of
+multiple transactions
+Types:
+Serial Schedule → one transaction
+at a time
+Non-Serial Schedule → multiple
+transactions run together
+   In our project:
+✔ Multiple users → Non-Serial
+Schedule2.Conflict Serializability
+ 2.Conflict Serializability
+Parallel execution may cause conflicts:
+Read-Write
+Write-Write
+Conflict Serializability ensures:
+ Final result = same as serial execution
+  In Our Project :
+Parallel execution may cause conflicts:
+Read-Write
+Write-Write
+Conflict Serializability ensures:
+ Final result = same as serial execution
+  In Our Project :
+MySQL:
+Handles conflicts internally
+Maintains correct data order
+MySQL:
+Handles conflicts internally
+Maintains correct data order
+=== NEW PAGE ===
+View serializability is less restrictive than conflict serializability. A schedule can be view
+serializable but not conflict serializable. View serializability allows "blind writes" where a
+transaction writes without reading first.
+View serializability is less restrictive than conflict serializability. A schedule can be view
+serializable but not conflict serializable. View serializability allows "blind writes" where a
+transaction writes without reading first.
+Conclusion:
+The system maintains correctness of the final output by ensuring that the effect of
+concurrent transactions is equivalent to a valid serial execution
+Multiple users can perform operations such as adding or
+removing favorites, posting reviews, and viewing recipes at
+the same time.
+These operations execute concurrently, forming a non-
+serial schedule.
+Example:
+One user adds a recipe to favorites while another user
+removes a recipe simultaneously.
+Despite concurrent execution, the final state of the
+favorites list remains correct and consistent.VIEW SERIALIZABILITY
+View serializability ensures that even when
+transactions execute in parallel, the final result of
+the database remains logically correct and
+equivalent to some serial execution.
+=== NEW PAGE ===
+ACID PROPERTIES
+Atomicity
+All operations in a
+transaction succeed or
+none are applied
+In project: If recipe
+creation fails, all changes
+are undone using
+connection.rollback()Consistency
+Database remains valid
+before and after
+transaction
+In project: Maintained
+using constraints like
+ valid cuisine_id,
+recipe_id, user_idIsolation
+Transactions run
+independently without
+affecting each other
+In project: Multiple users
+can add recipes/reviews
+simultaneously, handled
+by MySQLDurability
+Once committed, data is
+permanently stored
+In project: Ensured using
+connection.commit()
+=== NEW PAGE ===
+CONCURRENCY CONTROL, DEADLOCK & RECOVERY
+1 .Concurrency Control
+ 1 .Concurrency Control
+Ensures correct execution
+of multiple transactions
+running simultaneously
+Prevents data
+inconsistency due to
+concurrent access
+In the project, MySQL
+manages concurrency
+internally while executing
+queries.
+Ensures correct execution
+of multiple transactions
+running simultaneously
+Prevents data
+inconsistency due to
+concurrent access
+In the project, MySQL
+manages concurrency
+internally while executing
+queries.2 .Deadlock Detection
+ 2 .Deadlock Detection
+Occurs when two or more
+transactions wait indefinitely
+for each other to release
+resources
+In the project, deadlocks may
+occur during simultaneous
+updates (e.g., favorites or
+reviews)
+MySQL automatically detects
+and resolves deadlocks by
+aborting one transaction
+Occurs when two or more
+transactions wait indefinitely
+for each other to release
+resources
+In the project, deadlocks may
+occur during simultaneous
+updates (e.g., favorites or
+reviews)
+MySQL automatically detects
+and resolves deadlocks by
+aborting one transaction3.Recovery Mechanisms
+ 3.Recovery Mechanisms
+Ensures database
+returns to a consistent
+state after failure
+Implemented using
+transaction handling:
+Ensures database
+returns to a consistent
+state after failure
+Implemented using
+transaction handling:
+
+=== NEW PAGE ===
+MONGODB COLLECTION DESIGN
+Instead of multiple tables (Recipes, Ingredients), data can be stored in a single collection:
+Key Points
+Uses embedded documents
+instead of joins
+Data is stored and accessed using
+MongoDB queries
+Reduces complexity compared to
+SQL joins
+Key Points
+Uses embedded documents
+instead of joins
+Data is stored and accessed using
+MongoDB queries
+Reduces complexity compared to
+SQL joinsMongoDB stores data in the form of collections and documents
+(JSON format) Unlike SQL, it does not require separate tables or
+complex joins
+MongoDB stores data in the form of collections and documents
+(JSON format) Unlike SQL, it does not require separate tables or
+complex joins
+=== NEW PAGE ===
+MongoDB performs database
+operations using CRUD (Create,
+Read, Update, Delete) queries on
+collections.MONGODB CRUD OPERATIONS
+Create (Insert Data)
+Adds new documents to
+the collection
+db.recipes.insertOne({
+  title: "Pizza",
+  cuisine: "Italian",
+  prep_time: 30
+})
+Create (Insert Data)
+Adds new documents to
+the collection
+db.recipes.insertOne({
+  title: "Pizza",
+  cuisine: "Italian",
+  prep_time: 30
+})Delete (Remove
+Data)
+Deletes documents
+from the collection
+db.recipes.deleteOne
+({ title: "Pizza" })Update (Modify Data)
+Updates existing
+documents
+db.recipes.updateOne(
+  { title: "Pizza" },
+  { $set: { prep_time: 25 }
+}
+)Read (Retrieve Data)
+Fetches documents
+from the collection
+db.recipes.find()
+Read (Retrieve Data)
+Fetches documents
+from the collection
+db.recipes.find()
+=== NEW PAGE ===
+MONGODB AGGREGATION & USAGE
+MongoDB aggregation provides powerful data analysis capabilities, reducing the
+need for complex SQL queries and improving performance in data processing.
+1. Calculate Average Rating of Recipes
+2. Count Total Reviews per Recipe
+3. Filter Recipes by Cuisine
+4. Sort Recipes by 
+Preparation Time5. Get Top Rated Recipes
+6.Count Recipes by Cuisine
+7. Average Preparation Time per Cuisine
+9.  Project Only Required Fields
+8.Find Recipes with High Ratings
+=== NEW PAGE ===
+MongoDB indexing improves performance by reducing query execution time,
+while search operations enable efficient and fast data retrieval.MONGODB INDEXING & SEARCH QUERIES
+1. Create Index on Recipe Name
+2. Compound Index
+3. Text Index (For Search Feature)5. Search + Sort4. Search High Rated Recipes
+6.Search with Projection
+=== NEW PAGE ===
+A comprehensive comparison of relational and document-based database approaches for the Recipe
+Management System.SQL VS MONGODB
+=== NEW PAGE ===
+The project successfully demonstrates the implementation of a Recipe Management
+System using a relational database (MySQL) with Node.js and Express.
+Core database concepts such as transactions, ACID properties, concurrency control, and
+normalization are effectively applied to ensure data consistency and reliability.
+Advanced concepts like serializability and recovery mechanisms help maintain correctness
+during multiple user interactions.
+The comparison with MongoDB (NoSQL) highlights how modern systems can achieve
+flexibility and scalability using document-based storage.
+Overall, the project provides a strong understanding of both theoretical DBMS concepts
+and their practical implementation in real-world applications.
+CONCLUSION
+=== NEW PAGE ===
+RECIPE MANAGEMENT SYSTEM
+THANK YOU
+QUESTIONS
+WELCOME
